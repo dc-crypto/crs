@@ -4,9 +4,10 @@
   "compatibility_date": "2026-06-19",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
-    "directory": "./out"
+    "directory": "./deploy"
   },
   "routes": [
-    { "pattern": "diegocastro.tech/crs*", "zone_name": "diegocastro.tech" }
+    { "pattern": "diegocastro.tech/crs", "zone_name": "diegocastro.tech" },
+    { "pattern": "diegocastro.tech/crs/*", "zone_name": "diegocastro.tech" }
   ]
 }
