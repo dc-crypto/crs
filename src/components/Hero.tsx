@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/lib/AppContext";
 import { HERO_IMAGES, SERVICES } from "@/lib/data";
+
+const SLIDE_INTERVAL_MS = 5000;
 
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -13,6 +15,26 @@ function scrollToSection(id: string) {
 export default function Hero() {
   const { t, locale } = useApp();
   const [slide, setSlide] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const restartTimer = useCallback(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setSlide((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, SLIDE_INTERVAL_MS);
+  }, []);
+
+  useEffect(() => {
+    restartTimer();
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [restartTimer]);
+
+  function goToSlide(i: number) {
+    setSlide(i);
+    restartTimer();
+  }
 
   return (
     <section id="inicio" className="relative flex min-h-[92vh] items-end overflow-hidden bg-foreground">
@@ -27,19 +49,19 @@ export default function Hero() {
           className={`absolute inset-0 object-cover transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
       <div className="relative w-full">
         <div className="mx-auto max-w-7xl px-6 pb-10 pt-32 sm:pb-14">
-          <p className="eyebrow text-white/80">{t("heroEyebrow")}</p>
-          <h1 className="h1 mt-4 max-w-2xl text-white">{t("heroTitle")}</h1>
-          <p className="mt-3 max-w-xl font-display text-xl text-white/90 sm:text-2xl">{t("heroSubtitle")}</p>
+          <p className="relative pl-9 text-xs font-semibold uppercase tracking-[0.32em] text-white/85">
+            <span className="absolute left-0 top-1/2 h-px w-6 -translate-y-1/2 bg-white/70" />
+            {t("heroEyebrow")}
+          </p>
+          <h1 className="h1 mt-5 max-w-2xl text-white">{t("heroTitle")}</h1>
+          <p className="mt-3 max-w-xl font-display text-xl italic text-white/90 sm:text-2xl">{t("heroSubtitle")}</p>
           <p className="lede mt-4 max-w-xl text-white/75">{t("heroBody")}</p>
 
-          <button
-            onClick={() => scrollToSection("registro")}
-            className="mt-7 inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-accent-foreground hover:opacity-90"
-          >
+          <button onClick={() => scrollToSection("registro")} className="btn-pill btn-pill-primary mt-8">
             {t("heroCta")}
           </button>
         </div>
@@ -50,7 +72,7 @@ export default function Hero() {
               <button
                 key={service.id}
                 onClick={() => scrollToSection("servicios")}
-                className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-white/80 hover:text-white"
+                className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-white/75 hover:text-white"
               >
                 {locale === "en" ? service.titleEn : service.titleEs}
               </button>
@@ -63,22 +85,22 @@ export default function Hero() {
             {HERO_IMAGES.map((src, i) => (
               <button
                 key={src}
-                onClick={() => setSlide(i)}
+                onClick={() => goToSlide(i)}
                 aria-label={`Slide ${i + 1}`}
-                className={`h-1 w-8 rounded-full transition-colors ${i === slide ? "bg-accent" : "bg-white/30"}`}
+                className={`h-px w-8 rounded-full transition-colors ${i === slide ? "bg-accent" : "bg-white/30"}`}
               />
             ))}
           </div>
           <div className="flex gap-2">
             <button
-              onClick={() => setSlide((slide - 1 + HERO_IMAGES.length) % HERO_IMAGES.length)}
+              onClick={() => goToSlide((slide - 1 + HERO_IMAGES.length) % HERO_IMAGES.length)}
               aria-label={t("heroPrevSlide")}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
-              onClick={() => setSlide((slide + 1) % HERO_IMAGES.length)}
+              onClick={() => goToSlide((slide + 1) % HERO_IMAGES.length)}
               aria-label={t("heroNextSlide")}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10"
             >

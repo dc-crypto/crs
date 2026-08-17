@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { dictionary, type DictionaryKey } from "./dictionary";
-import { DEFAULT_CART, PRODUCTS } from "./data";
+import { PRODUCTS } from "./data";
 import type { Locale } from "./types";
 
 interface CartLine {
@@ -29,7 +29,7 @@ const LOCALE_KEY = "crs-locale";
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
-  const [cart, setCart] = useState<CartLine[]>(DEFAULT_CART);
+  const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {

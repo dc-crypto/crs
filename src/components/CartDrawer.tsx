@@ -24,7 +24,7 @@ export default function CartDrawer() {
       >
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
           <div>
-            <p className="font-display text-xl text-primary">{t("cartTitle")}</p>
+            <p className="font-display text-xl text-foreground">{t("cartTitle")}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {lines.length} {t("cartItemsSuffix")} · {cartItemCount} {t("cartQtySuffix")}
             </p>
@@ -46,7 +46,7 @@ export default function CartDrawer() {
               {lines.map(({ line, product }) => (
                 <li key={product.id} className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-display text-base text-primary">{product.name}</p>
+                    <p className="font-display text-base text-foreground">{product.name}</p>
                     <p className="text-sm text-muted-foreground">
                       {product.unit} · ${product.priceMxn.toLocaleString("en-US")} MXN
                     </p>
@@ -83,13 +83,14 @@ export default function CartDrawer() {
             <span className="font-semibold">${cartTotalMxn.toLocaleString("en-US")} MXN</span>
           </div>
           <div className="mt-2 flex items-center justify-between">
-            <span className="font-display text-lg text-primary">{t("grandTotal")}</span>
-            <span className="font-display text-lg text-primary">${cartTotalMxn.toLocaleString("en-US")} MXN</span>
+            <span className="font-display text-lg text-foreground">{t("grandTotal")}</span>
+            <span className="font-display text-lg text-foreground">${cartTotalMxn.toLocaleString("en-US")} MXN</span>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">{t("paymentNote")}</p>
+          <div className="mt-4 h-px w-10 bg-accent" />
+          <p className="mt-4 text-xs text-muted-foreground">{t("paymentNote")}</p>
           <button
             disabled={lines.length === 0}
-            className="mt-4 w-full rounded-md bg-primary px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-primary-foreground hover:bg-primary-hover disabled:opacity-40"
+            className="btn-pill btn-pill-primary mt-4 w-full disabled:opacity-40"
           >
             {t("submitGroceryOrder")}
           </button>

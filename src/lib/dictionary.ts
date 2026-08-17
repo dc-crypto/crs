@@ -2,7 +2,7 @@ import type { Locale } from "./types";
 
 export const dictionary = {
   en: {
-    brand: "Vallarta Concierge",
+    brand: "Custom Residential Services",
     brandTagline: "Guest Services",
     navServices: "Services",
     navGroceries: "Groceries",
@@ -23,6 +23,7 @@ export const dictionary = {
     registrationTitle: "To personalize your services, register below",
     registrationSubtitle: "Choose your property and enter your details.",
     yourProperty: "Your Property",
+    yourDetails: "Your Details",
     fullName: "Full Name",
     email: "Email",
     phone: "Phone",
@@ -40,6 +41,12 @@ export const dictionary = {
     groceriesSubtitle1: "Tell us what you'd like waiting for you when you arrive.",
     groceriesSubtitle2: "We'll coordinate the shopping and delivery directly with your concierge.",
     groceryListButton: "Grocery list",
+    mobileCartCta: "View Order",
+    selected: "Selected",
+    fullNamePlaceholder: "Ex: Juan Pérez",
+    emailPlaceholder: "Ex: name@example.com",
+    phonePlaceholder: "Ex: 322 123 4567",
+    flightInfoPlaceholder: "Ex: AA #345 (2:30 PM)",
 
     transportationEyebrow: "Transportation",
     transportationTitle: "Private Transportation",
@@ -60,7 +67,7 @@ export const dictionary = {
     emptyCart: "Your grocery list is empty.",
   },
   es: {
-    brand: "Vallarta Concierge",
+    brand: "Custom Residential Services",
     brandTagline: "Guest Services",
     navServices: "Servicios",
     navGroceries: "Despensa",
@@ -81,6 +88,7 @@ export const dictionary = {
     registrationTitle: "Para personalizar tus servicios, regístrate aquí",
     registrationSubtitle: "Elige tu propiedad e ingresa tus datos.",
     yourProperty: "Tu Propiedad",
+    yourDetails: "Tus Datos",
     fullName: "Nombre Completo",
     email: "Correo Electrónico",
     phone: "Teléfono",
@@ -98,6 +106,12 @@ export const dictionary = {
     groceriesSubtitle1: "Dinos qué te gustaría encontrar al llegar.",
     groceriesSubtitle2: "Coordinaremos la compra y la entrega directamente con tu concierge.",
     groceryListButton: "Lista de despensa",
+    mobileCartCta: "Ver Pedido",
+    selected: "Seleccionada",
+    fullNamePlaceholder: "Ej: Juan Pérez",
+    emailPlaceholder: "Ej: correo@ejemplo.com",
+    phonePlaceholder: "Ej: 322 123 4567",
+    flightInfoPlaceholder: "Ej: AA #345 (2:30 PM)",
 
     transportationEyebrow: "Transporte",
     transportationTitle: "Transporte Privado",

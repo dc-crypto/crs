@@ -6,6 +6,7 @@ import Groceries from "@/components/Groceries";
 import Transportation from "@/components/Transportation";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
+import MobileCartBar from "@/components/MobileCartBar";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       </main>
       <Footer />
       <CartDrawer />
+      <MobileCartBar />
     </div>
   );
 }

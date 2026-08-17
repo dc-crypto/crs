@@ -38,6 +38,7 @@ export interface Vehicle {
   capacityEn: string;
   capacityEs: string;
   priceMxn: number;
+  image: string;
 }
 
 export interface CartLine {

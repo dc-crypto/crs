@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Check } from "lucide-react";
 import { useState } from "react";
 import { useApp } from "@/lib/AppContext";
 import { PROPERTIES } from "@/lib/data";
@@ -8,33 +9,37 @@ import { PROPERTIES } from "@/lib/data";
 export default function Registration() {
   const { t, locale } = useApp();
   const [selectedProperty, setSelectedProperty] = useState<string | null>(null);
-  const [fullName, setFullName] = useState("Eduardo Valerio");
-  const [email, setEmail] = useState("Eduardo@crspuntamita.com");
-  const [phone, setPhone] = useState("3221756692");
-  const [flightInfo, setFlightInfo] = useState("AA #345 (2:53 PM)");
-  const [adults, setAdults] = useState(12);
-  const [children, setChildren] = useState(5);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [flightInfo, setFlightInfo] = useState("");
+  const [adults, setAdults] = useState("");
+  const [children, setChildren] = useState("");
 
   return (
-    <section id="registro" className="border-t border-border py-16 sm:py-20">
+    <section id="registro" className="section-pad border-t border-border">
       <div className="mx-auto max-w-7xl px-6">
         <p className="eyebrow">{t("registrationEyebrow")}</p>
-        <h2 className="h2 mt-4 text-primary">{t("registrationTitle")}</h2>
+        <h2 className="h2 mt-5 text-foreground">{t("registrationTitle")}</h2>
         <p className="lede mt-3 max-w-xl text-muted-foreground">{t("registrationSubtitle")}</p>
 
-        <p className="mt-10 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-          {t("yourProperty")}
-        </p>
+        <div className="mt-12 flex items-center gap-3">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
+            1
+          </span>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground">{t("yourProperty")}</p>
+        </div>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PROPERTIES.map((property) => (
-            <button
-              key={property.id}
-              onClick={() => setSelectedProperty(property.id)}
-              className={`group overflow-hidden rounded-xl border text-left transition-all duration-300 ease-out ${
-                selectedProperty === property.id ? "border-primary shadow-soft" : "border-border hover:border-primary/40 hover:shadow-soft"
-              }`}
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
+          {PROPERTIES.map((property) => {
+            const isSelected = selectedProperty === property.id;
+            return (
+              <button
+                key={property.id}
+                onClick={() => setSelectedProperty(property.id)}
+                className={`group relative aspect-[4/3] w-full overflow-hidden text-left transition-all duration-300 ${
+                  isSelected ? "ring-2 ring-accent ring-offset-2 ring-offset-background" : ""
+                }`}
+              >
                 <Image
                   src={property.image}
                   alt={`${property.location} - ${property.name}`}
@@ -42,29 +47,43 @@ export default function Registration() {
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-              </div>
-              <div className="p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                  {locale === "en" ? property.location : property.locationEs}
-                </p>
-                <p className="mt-1 font-display text-lg text-primary">{property.name}</p>
-              </div>
-            </button>
-          ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                {isSelected && (
+                  <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-soft">
+                    <Check className="h-4 w-4" strokeWidth={3} />
+                  </span>
+                )}
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <p className="text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-white/80">
+                    {locale === "en" ? property.location : property.locationEs}
+                  </p>
+                  <p className="mt-1 font-display text-lg text-white">{property.name}</p>
+                  {isSelected && (
+                    <p className="mt-1 text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-accent">
+                      {t("selected")}
+                    </p>
+                  )}
+                </div>
+              </button>
+            );
+          })}
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()} className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <Field label={t("fullName")} value={fullName} onChange={setFullName} />
-          <Field label={t("email")} type="email" value={email} onChange={setEmail} />
-          <Field label={t("phone")} type="tel" value={phone} onChange={setPhone} />
-          <Field label={t("flightInfo")} value={flightInfo} onChange={setFlightInfo} />
-          <Field label={t("adults")} type="number" value={String(adults)} onChange={(v) => setAdults(Number(v) || 0)} />
-          <Field label={t("childrenUnder10")} type="number" value={String(children)} onChange={(v) => setChildren(Number(v) || 0)} />
+        <div className="mt-12 flex items-center gap-3">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
+            2
+          </span>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground">{t("yourDetails")}</p>
+        </div>
+        <form onSubmit={(e) => e.preventDefault()} className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <Field label={t("fullName")} placeholder={t("fullNamePlaceholder")} value={fullName} onChange={setFullName} />
+          <Field label={t("email")} placeholder={t("emailPlaceholder")} type="email" value={email} onChange={setEmail} />
+          <Field label={t("phone")} placeholder={t("phonePlaceholder")} type="tel" value={phone} onChange={setPhone} />
+          <Field label={t("flightInfo")} placeholder={t("flightInfoPlaceholder")} value={flightInfo} onChange={setFlightInfo} />
+          <Field label={t("adults")} placeholder="0" type="number" value={adults} onChange={setAdults} />
+          <Field label={t("childrenUnder10")} placeholder="0" type="number" value={children} onChange={setChildren} />
 
-          <button
-            type="submit"
-            className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-primary px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-primary-foreground hover:bg-primary-hover sm:col-span-2 sm:w-auto"
-          >
+          <button type="submit" className="btn-pill btn-pill-primary mt-2 sm:col-span-2 sm:w-fit">
             {t("saveAndContinue")}
           </button>
         </form>
@@ -77,23 +96,26 @@ function Field({
   label,
   value,
   onChange,
+  placeholder,
   type = "text",
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  placeholder?: string;
   type?: string;
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+      <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
         {label}
       </span>
       <input
         type={type}
         value={value}
+        placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md border border-border bg-card px-4 py-3 text-base outline-none transition-colors focus:border-primary"
+        className="w-full border-0 border-b border-border bg-transparent px-0 py-3 text-base outline-none placeholder:text-muted-foreground/50 transition-colors focus:border-accent"
       />
     </label>
   );

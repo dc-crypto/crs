@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { MessageCircle, ShoppingBasket, User } from "lucide-react";
 import { useApp } from "@/lib/AppContext";
 import { CONCIERGE_WHATSAPP } from "@/lib/data";
@@ -18,22 +19,28 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <button
           onClick={() => scrollToSection("inicio")}
-          className="flex flex-col items-start text-left"
+          className="flex items-center gap-3 text-left"
         >
-          <span className="font-display text-xl font-medium text-primary">{t("brand")}</span>
-          <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-            {t("brandTagline")}
+          <Image src="/crs/assets/logo-crs.webp" alt="" width={40} height={40} className="h-9 w-9 shrink-0" />
+          <span className="flex flex-col">
+            <span className="whitespace-nowrap font-display text-sm font-medium leading-tight text-foreground sm:text-base">
+              <span className="sm:hidden">CRS</span>
+              <span className="hidden sm:inline">{t("brand")}</span>
+            </span>
+            <span className="text-[0.625rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+              {t("brandTagline")}
+            </span>
           </span>
         </button>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          <button onClick={() => scrollToSection("servicios")} className="text-sm text-foreground hover:text-primary">
+        <nav className="hidden items-center gap-9 md:flex">
+          <button onClick={() => scrollToSection("servicios")} className="text-sm tracking-wide text-foreground hover:text-accent">
             {t("navServices")}
           </button>
-          <button onClick={() => scrollToSection("despensa")} className="text-sm text-foreground hover:text-primary">
+          <button onClick={() => scrollToSection("despensa")} className="text-sm tracking-wide text-foreground hover:text-accent">
             {t("navGroceries")}
           </button>
-          <button onClick={() => scrollToSection("transporte")} className="text-sm text-foreground hover:text-primary">
+          <button onClick={() => scrollToSection("transporte")} className="text-sm tracking-wide text-foreground hover:text-accent">
             {t("navTransportation")}
           </button>
         </nav>
@@ -42,20 +49,20 @@ export default function Header() {
           <div className="hidden items-center overflow-hidden rounded-full border border-border text-xs font-semibold sm:flex">
             <button
               onClick={() => setLocale("en")}
-              className={`px-3 py-1.5 transition-colors ${locale === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+              className={`px-3 py-1.5 transition-colors ${locale === "en" ? "bg-foreground text-background" : "text-muted-foreground"}`}
             >
               EN
             </button>
             <button
               onClick={() => setLocale("es")}
-              className={`px-3 py-1.5 transition-colors ${locale === "es" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+              className={`px-3 py-1.5 transition-colors ${locale === "es" ? "bg-foreground text-background" : "text-muted-foreground"}`}
             >
               ES
             </button>
           </div>
 
-          <div className="hidden items-center gap-1.5 text-sm text-accent lg:flex">
-            <User className="h-4 w-4" />
+          <div className="hidden items-center gap-1.5 text-sm text-muted-foreground lg:flex">
+            <User className="h-4 w-4 text-accent" />
             <span>
               {t("guestPrefix")}: {guestName}
             </span>
@@ -64,7 +71,7 @@ export default function Header() {
           <button
             onClick={() => setCartOpen(true)}
             aria-label="Grocery cart"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground hover:border-primary/40"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground hover:border-accent/50"
           >
             <ShoppingBasket className="h-4 w-4" />
             {cartItemCount > 0 && (
@@ -74,12 +81,7 @@ export default function Header() {
             )}
           </button>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover sm:px-4 sm:text-sm"
-          >
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-primary !px-4 !py-2.5 sm:!px-5">
             <MessageCircle className="h-4 w-4" />
             <span className="hidden sm:inline">{t("whatsapp")}</span>
           </a>

@@ -134,23 +134,22 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const VEHICLES: Vehicle[] = [
-  { id: "suburban", name: "Suburban", capacityEn: "Up to 6 passengers + luggage", capacityEs: "Hasta 6 pasajeros + equipaje", priceMxn: 2400 },
-  { id: "sprinter-12", name: "Sprinter 12", capacityEn: "Up to 12 passengers + luggage", capacityEs: "Hasta 12 pasajeros + equipaje", priceMxn: 4800 },
-  { id: "sprinter-16", name: "Sprinter 16", capacityEn: "Up to 16 passengers + luggage", capacityEs: "Hasta 16 pasajeros + equipaje", priceMxn: 5800 },
+  { id: "suburban", name: "Suburban", capacityEn: "Up to 6 passengers + luggage", capacityEs: "Hasta 6 pasajeros + equipaje", priceMxn: 2400, image: "/crs/assets/vehicle-suburban.webp" },
+  { id: "sprinter-12", name: "Sprinter 12", capacityEn: "Up to 12 passengers + luggage", capacityEs: "Hasta 12 pasajeros + equipaje", priceMxn: 4800, image: "/crs/assets/vehicle-sprinter-12.webp" },
+  { id: "sprinter-16", name: "Sprinter 16", capacityEn: "Up to 16 passengers + luggage", capacityEs: "Hasta 16 pasajeros + equipaje", priceMxn: 5800, image: "/crs/assets/vehicle-sprinter-16.webp" },
 ];
 
-export const HERO_IMAGES = ["/crs/assets/hero-1.webp", "/crs/assets/hero-2.webp", "/crs/assets/hero-3.webp"];
+// Hero slideshow: the opening beach shot, then a preview of the two most
+// actionable services (groceries, transportation), then the rest.
+export const HERO_IMAGES = [
+  "/crs/assets/hero-1.webp",
+  "/crs/assets/service-groceries.webp",
+  "/crs/assets/service-transport.webp",
+  "/crs/assets/service-chef.webp",
+  "/crs/assets/service-massage.webp",
+  "/crs/assets/service-sailing.webp",
+  "/crs/assets/service-activities.webp",
+];
 
 export const CONCIERGE_NAME = "Eduardo";
 export const CONCIERGE_WHATSAPP = "523221756692";
-
-// Default demo cart, matching the concierge's seeded example state.
-export const DEFAULT_CART: { productId: string; qty: number }[] = [
-  { productId: "don-julio-blanco", qty: 1 },
-  { productId: "herradura-reposado", qty: 1 },
-  { productId: "butter-croissants", qty: 1 },
-  { productId: "corn-tortillas", qty: 1 },
-  { productId: "manchego-cheese", qty: 1 },
-  { productId: "chorizo-espanol", qty: 1 },
-  { productId: "hass-avocados", qty: 3 },
-];

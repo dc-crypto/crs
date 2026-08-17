@@ -18,13 +18,13 @@ export default function Services() {
   const { t, locale } = useApp();
 
   return (
-    <section id="servicios" className="border-t border-border py-16 sm:py-20">
+    <section id="servicios" className="section-pad border-t border-border">
       <div className="mx-auto max-w-7xl px-6">
         <p className="eyebrow">{t("servicesEyebrow")}</p>
-        <h2 className="h2 mt-4 text-primary">{t("servicesTitle")}</h2>
+        <h2 className="h2 mt-5 text-foreground">{t("servicesTitle")}</h2>
         <p className="lede mt-3 max-w-xl text-muted-foreground">{t("servicesSubtitle")}</p>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => {
             const target = SECTION_TARGETS[service.id];
             const whatsappUrl =
@@ -37,7 +37,7 @@ export default function Services() {
               <button
                 key={service.id}
                 onClick={() => (target ? scrollToSection(target) : window.open(whatsappUrl, "_blank"))}
-                className="group relative overflow-hidden rounded-xl text-left"
+                className="group relative overflow-hidden text-left"
               >
                 <div className="relative aspect-[4/3] w-full">
                   <Image
@@ -58,7 +58,7 @@ export default function Services() {
                       {locale === "en" ? service.descriptionEn : service.descriptionEs}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-white" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-accent" />
                 </div>
               </button>
             );
