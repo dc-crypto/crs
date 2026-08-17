@@ -78,7 +78,7 @@ export default function Groceries() {
             return (
               <div key={product.id} className="group relative aspect-square w-full overflow-hidden">
                 <Image
-                  src={category.image}
+                  src={product.image ?? category.image}
                   alt={product.name}
                   fill
                   sizes="(max-width: 640px) 50vw, 25vw"

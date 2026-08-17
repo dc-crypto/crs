@@ -16,6 +16,8 @@ export default function Hero() {
   const { t, locale } = useApp();
   const [slide, setSlide] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [showScrollHint, setShowScrollHint] = useState(true);
+  const servicesRef = useRef<HTMLDivElement>(null);
 
   const restartTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -34,6 +36,13 @@ export default function Hero() {
   function goToSlide(i: number) {
     setSlide(i);
     restartTimer();
+  }
+
+  function handleServicesScroll() {
+    const el = servicesRef.current;
+    if (!el) return;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+    setShowScrollHint(!atEnd);
   }
 
   return (
@@ -66,8 +75,12 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="border-t border-white/15">
-          <div className="no-scrollbar mx-auto flex max-w-7xl gap-8 overflow-x-auto px-6 py-5">
+        <div className="relative border-t border-white/15">
+          <div
+            ref={servicesRef}
+            onScroll={handleServicesScroll}
+            className="no-scrollbar flex gap-8 overflow-x-auto px-6 py-5 sm:mx-auto sm:max-w-7xl"
+          >
             {SERVICES.map((service) => (
               <button
                 key={service.id}
@@ -78,9 +91,14 @@ export default function Hero() {
               </button>
             ))}
           </div>
+          {showScrollHint && (
+            <div className="pointer-events-none absolute right-0 top-0 flex h-full w-14 items-center justify-end bg-gradient-to-l from-black/60 to-transparent sm:hidden">
+              <ChevronRight className="h-4 w-4 animate-pulse text-white" />
+            </div>
+          )}
         </div>
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 pb-6">
+        <div className="mx-auto hidden max-w-7xl items-center justify-between px-6 pb-6 lg:flex">
           <div className="flex gap-2">
             {HERO_IMAGES.map((src, i) => (
               <button
@@ -108,6 +126,7 @@ export default function Hero() {
             </button>
           </div>
         </div>
+        <div className="pb-6 lg:hidden" />
       </div>
     </section>
   );

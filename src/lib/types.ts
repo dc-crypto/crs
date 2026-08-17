@@ -30,6 +30,7 @@ export interface Product {
   name: string;
   unit: string;
   priceMxn: number;
+  image?: string;
 }
 
 export interface Vehicle {

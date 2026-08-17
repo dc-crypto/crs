@@ -76,19 +76,19 @@ export const GROCERY_CATEGORIES: GroceryCategory[] = [
 
 export const PRODUCTS: Product[] = [
   // Fruits & Vegetables
-  { id: "strawberries", categoryId: "produce", name: "Strawberries", unit: "150 g", priceMxn: 120 },
-  { id: "hass-avocados", categoryId: "produce", name: "Hass Avocados", unit: "4 pieces", priceMxn: 95 },
-  { id: "roma-tomatoes", categoryId: "produce", name: "Roma Tomatoes", unit: "1 kg", priceMxn: 45 },
-  { id: "mexican-limes", categoryId: "produce", name: "Mexican Limes", unit: "1 kg", priceMxn: 38 },
-  { id: "ataulfo-mangos", categoryId: "produce", name: "Ataulfo Mangos", unit: "3 pieces", priceMxn: 60 },
-  { id: "baby-spinach", categoryId: "produce", name: "Baby Spinach", unit: "250 g", priceMxn: 55 },
+  { id: "bananas", categoryId: "produce", name: "Bananas", unit: "1 bunch", priceMxn: 35, image: "/crs/assets/products/bananas.webp" },
+  { id: "hass-avocados", categoryId: "produce", name: "Hass Avocados", unit: "4 pieces", priceMxn: 95, image: "/crs/assets/products/hass-avocados.webp" },
+  { id: "roma-tomatoes", categoryId: "produce", name: "Roma Tomatoes", unit: "1 kg", priceMxn: 45, image: "/crs/assets/products/roma-tomatoes.webp" },
+  { id: "gala-apples", categoryId: "produce", name: "Gala Apples", unit: "4 pieces", priceMxn: 70, image: "/crs/assets/products/gala-apples.webp" },
+  { id: "valencia-oranges", categoryId: "produce", name: "Valencia Oranges", unit: "4 pieces", priceMxn: 50, image: "/crs/assets/products/valencia-oranges.webp" },
+  { id: "watermelon", categoryId: "produce", name: "Watermelon", unit: "1 piece", priceMxn: 90, image: "/crs/assets/products/watermelon.webp" },
   // Eggs & Dairy
-  { id: "free-range-eggs", categoryId: "dairy", name: "Free-Range Eggs", unit: "12 pieces", priceMxn: 78 },
-  { id: "whole-milk-lala", categoryId: "dairy", name: "Whole Milk Lala", unit: "1 L", priceMxn: 32 },
-  { id: "salted-butter", categoryId: "dairy", name: "Salted Butter", unit: "225 g", priceMxn: 85 },
+  { id: "free-range-eggs", categoryId: "dairy", name: "Free-Range Eggs", unit: "12 pieces", priceMxn: 78, image: "/crs/assets/products/free-range-eggs.webp" },
+  { id: "whole-milk-lala", categoryId: "dairy", name: "Whole Milk Lala", unit: "1 L", priceMxn: 32, image: "/crs/assets/products/whole-milk-lala.webp" },
+  { id: "salted-butter", categoryId: "dairy", name: "Salted Butter", unit: "225 g", priceMxn: 85, image: "/crs/assets/products/salted-butter.webp" },
   { id: "queso-oaxaca", categoryId: "dairy", name: "Queso Oaxaca", unit: "400 g", priceMxn: 110 },
   { id: "crema-acida", categoryId: "dairy", name: "Crema Ácida", unit: "450 ml", priceMxn: 62 },
-  { id: "greek-yogurt", categoryId: "dairy", name: "Greek Yogurt", unit: "900 g", priceMxn: 98 },
+  { id: "greek-yogurt", categoryId: "dairy", name: "Greek Yogurt", unit: "900 g", priceMxn: 98, image: "/crs/assets/products/greek-yogurt.webp" },
   // Charcuterie
   { id: "serrano-ham", categoryId: "charcuterie", name: "Serrano Ham", unit: "200 g", priceMxn: 240 },
   { id: "manchego-cheese", categoryId: "charcuterie", name: "Manchego Cheese", unit: "250 g", priceMxn: 195 },
@@ -106,9 +106,9 @@ export const PRODUCTS: Product[] = [
   // Bakery
   { id: "bolillo-bread", categoryId: "bakery", name: "Bolillo Bread", unit: "6 pieces", priceMxn: 36 },
   { id: "butter-croissants", categoryId: "bakery", name: "Butter Croissants", unit: "4 pieces", priceMxn: 88 },
-  { id: "corn-tortillas", categoryId: "bakery", name: "Corn Tortillas", unit: "1 kg", priceMxn: 28 },
+  { id: "corn-tortillas", categoryId: "bakery", name: "Corn Tortillas", unit: "1 kg", priceMxn: 28, image: "/crs/assets/products/corn-tortillas.webp" },
   { id: "flour-tortillas", categoryId: "bakery", name: "Flour Tortillas", unit: "10 pieces", priceMxn: 42 },
-  { id: "artisan-sourdough", categoryId: "bakery", name: "Artisan Sourdough", unit: "700 g", priceMxn: 115 },
+  { id: "artisan-sourdough", categoryId: "bakery", name: "Artisan Sourdough", unit: "700 g", priceMxn: 115, image: "/crs/assets/products/artisan-sourdough.webp" },
   { id: "conchas", categoryId: "bakery", name: "Conchas", unit: "4 pieces", priceMxn: 48 },
   // Snacks
   { id: "totopos-chips", categoryId: "snacks", name: "Totopos Tortilla Chips", unit: "300 g", priceMxn: 58 },
@@ -118,8 +118,8 @@ export const PRODUCTS: Product[] = [
   { id: "dark-chocolate-bar", categoryId: "snacks", name: "Dark Chocolate Bar", unit: "100 g", priceMxn: 72 },
   { id: "cacahuates-japoneses", categoryId: "snacks", name: "Cacahuates Japoneses", unit: "200 g", priceMxn: 34 },
   // Juices & Soft Drinks
-  { id: "fresh-orange-juice", categoryId: "drinks", name: "Fresh Orange Juice", unit: "1 L", priceMxn: 85 },
-  { id: "topo-chico", categoryId: "drinks", name: "Topo Chico Mineral Water", unit: "6 × 355 ml", priceMxn: 96 },
+  { id: "fresh-orange-juice", categoryId: "drinks", name: "Fresh Orange Juice", unit: "1 L", priceMxn: 85, image: "/crs/assets/products/fresh-orange-juice.webp" },
+  { id: "topo-chico", categoryId: "drinks", name: "Topo Chico Mineral Water", unit: "6 × 355 ml", priceMxn: 96, image: "/crs/assets/products/topo-chico.webp" },
   { id: "coca-cola-vidrio", categoryId: "drinks", name: "Coca-Cola de Vidrio", unit: "6 × 355 ml", priceMxn: 105 },
   { id: "jamaica-agua-fresca", categoryId: "drinks", name: "Jamaica Agua Fresca", unit: "1 L", priceMxn: 65 },
   { id: "ciel-natural-water", categoryId: "drinks", name: "Ciel Natural Water", unit: "5 L", priceMxn: 45 },

@@ -23,13 +23,20 @@ export default function Registration() {
         <h2 className="h2 mt-5 text-foreground">{t("registrationTitle")}</h2>
         <p className="lede mt-3 max-w-xl text-muted-foreground">{t("registrationSubtitle")}</p>
 
-        <div className="mt-12 flex items-center gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
+        <div className="mt-12 flex items-center gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-foreground font-display text-xl text-background">
             1
           </span>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground">{t("yourProperty")}</p>
+          <div>
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-accent">
+              {t("step")} 1
+            </p>
+            <p className="mt-0.5 text-sm font-semibold uppercase tracking-[0.16em] text-foreground">
+              {t("yourProperty")}
+            </p>
+          </div>
         </div>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROPERTIES.map((property) => {
             const isSelected = selectedProperty === property.id;
             return (
@@ -69,13 +76,26 @@ export default function Registration() {
           })}
         </div>
 
-        <div className="mt-12 flex items-center gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
+        <div className="mt-12 flex items-center gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-foreground font-display text-xl text-background">
             2
           </span>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground">{t("yourDetails")}</p>
+          <div>
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em] text-accent">
+              {t("step")} 2
+            </p>
+            <p className="mt-0.5 text-sm font-semibold uppercase tracking-[0.16em] text-foreground">
+              {t("yourDetails")}
+            </p>
+          </div>
         </div>
-        <form onSubmit={(e) => e.preventDefault()} className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            document.getElementById("servicios")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2"
+        >
           <Field label={t("fullName")} placeholder={t("fullNamePlaceholder")} value={fullName} onChange={setFullName} />
           <Field label={t("email")} placeholder={t("emailPlaceholder")} type="email" value={email} onChange={setEmail} />
           <Field label={t("phone")} placeholder={t("phonePlaceholder")} type="tel" value={phone} onChange={setPhone} />
