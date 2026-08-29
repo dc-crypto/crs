@@ -6,10 +6,10 @@ import type { Property, Service, GroceryCategory, Product, Vehicle } from "./typ
 // same contracts once the backend is connected.
 
 export const PROPERTIES: Property[] = [
-  { id: "zantamat-th8", name: "Zantamat TH8", location: "Nuevo Vallarta", locationEs: "Nuevo Vallarta", image: "/crs/assets/property-1.webp" },
-  { id: "pontoquito-24", name: "Pontoquito 24", location: "Punta Mita", locationEs: "Punta Mita", image: "/crs/assets/property-2.webp" },
-  { id: "las-terrazas-p11", name: "Las Terrazas P11", location: "Punta Mita", locationEs: "Punta Mita", image: "/crs/assets/property-3.webp" },
-  { id: "las-marietas-phd", name: "Las Marietas PH-D", location: "Punta Mita", locationEs: "Punta Mita", image: "/crs/assets/property-4.webp" },
+  { id: "villa-amanecer", name: "Villa Amanecer", location: "Nuevo Vallarta", locationEs: "Nuevo Vallarta", image: "/crs/assets/property-1.webp" },
+  { id: "casa-marea", name: "Casa Marea", location: "Punta Mita", locationEs: "Punta Mita", image: "/crs/assets/property-2.webp" },
+  { id: "villa-horizonte", name: "Villa Horizonte", location: "Punta Mita", locationEs: "Punta Mita", image: "/crs/assets/property-3.webp" },
+  { id: "punta-serena", name: "Punta Serena", location: "Punta Mita", locationEs: "Punta Mita", image: "/crs/assets/property-4.webp" },
 ];
 
 export const SERVICES: Service[] = [
@@ -152,4 +152,4 @@ export const HERO_IMAGES = [
 ];
 
 export const CONCIERGE_NAME = "Eduardo";
-export const CONCIERGE_WHATSAPP = "523221756692";
+export const CONCIERGE_WHATSAPP = "523221097649";

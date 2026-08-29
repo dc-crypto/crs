@@ -2,7 +2,7 @@ import type { Locale } from "./types";
 
 export const dictionary = {
   en: {
-    brand: "Custom Residential Services",
+    brand: "Villa Concierge",
     brandTagline: "Guest Services",
     navServices: "Services",
     navGroceries: "Groceries",
@@ -63,12 +63,12 @@ export const dictionary = {
     cartQtySuffix: "qty",
     subtotal: "Subtotal",
     grandTotal: "Grand Total",
-    paymentNote: `Payment will be coordinated separately with Eduardo.`,
+    paymentNote: `Payment will be coordinated separately with your concierge.`,
     submitGroceryOrder: "Submit Grocery Order",
     emptyCart: "Your grocery list is empty.",
   },
   es: {
-    brand: "Custom Residential Services",
+    brand: "Villa Concierge",
     brandTagline: "Guest Services",
     navServices: "Servicios",
     navGroceries: "Despensa",
@@ -129,7 +129,7 @@ export const dictionary = {
     cartQtySuffix: "cant.",
     subtotal: "Subtotal",
     grandTotal: "Total General",
-    paymentNote: `El pago se coordinará por separado con Eduardo.`,
+    paymentNote: `El pago se coordinará por separado con tu concierge.`,
     submitGroceryOrder: "Enviar Pedido de Despensa",
     emptyCart: "Tu lista de despensa está vacía.",
   },

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { MessageCircle, ShoppingBasket, User } from "lucide-react";
 import { useApp } from "@/lib/AppContext";
 import { CONCIERGE_WHATSAPP } from "@/lib/data";
@@ -21,10 +20,12 @@ export default function Header() {
           onClick={() => scrollToSection("inicio")}
           className="flex items-center gap-3 text-left"
         >
-          <Image src="/crs/assets/logo-crs.webp" alt="" width={40} height={40} className="h-9 w-9 shrink-0" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-foreground font-display text-xs font-semibold text-foreground">
+            VC
+          </span>
           <span className="flex flex-col">
             <span className="whitespace-nowrap font-display text-sm font-medium leading-tight text-foreground sm:text-base">
-              <span className="sm:hidden">CRS</span>
+              <span className="sm:hidden">VC</span>
               <span className="hidden sm:inline">{t("brand")}</span>
             </span>
             <span className="text-[0.625rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">

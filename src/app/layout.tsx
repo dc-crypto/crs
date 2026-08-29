@@ -14,7 +14,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Custom Residential Services | Guest Services | Punta Mita Villas",
+  title: "Villa Concierge | Guest Services | Punta Mita Villas",
   description:
     "Private concierge for luxury stays in Puerto Vallarta & Punta Mita. Groceries, private transportation, chef services, wellness, sailing and curated activities.",
 };
