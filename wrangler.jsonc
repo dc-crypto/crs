@@ -7,7 +7,7 @@
     "directory": "./deploy"
   },
   "routes": [
-    { "pattern": "diegocastro.tech/crs", "zone_name": "diegocastro.tech" },
-    { "pattern": "diegocastro.tech/crs/*", "zone_name": "diegocastro.tech" }
+    { "pattern": "diegocastro.tech/villa-concierge", "zone_name": "diegocastro.tech" },
+    { "pattern": "diegocastro.tech/villa-concierge/*", "zone_name": "diegocastro.tech" }
   ]
 }
