@@ -15,6 +15,7 @@ interface AppContextValue {
   setLocale: (locale: Locale) => void;
   t: (key: DictionaryKey) => string;
   guestName: string;
+  setGuestName: (name: string) => void;
   cart: CartLine[];
   setQty: (productId: string, qty: number) => void;
   cartOpen: boolean;
@@ -29,6 +30,7 @@ const LOCALE_KEY = "crs-locale";
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
+  const [guestName, setGuestName] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
 
@@ -72,7 +74,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     locale,
     setLocale,
     t,
-    guestName: "Diego Castro",
+    guestName,
+    setGuestName,
     cart,
     setQty,
     cartOpen,

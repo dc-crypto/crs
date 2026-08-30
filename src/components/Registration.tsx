@@ -7,7 +7,7 @@ import { useApp } from "@/lib/AppContext";
 import { PROPERTIES } from "@/lib/data";
 
 export default function Registration() {
-  const { t, locale } = useApp();
+  const { t, locale, setGuestName } = useApp();
   const [selectedProperty, setSelectedProperty] = useState<string | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -92,6 +92,7 @@ export default function Registration() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            if (fullName.trim()) setGuestName(fullName.trim());
             document.getElementById("servicios")?.scrollIntoView({ behavior: "smooth" });
           }}
           className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2"

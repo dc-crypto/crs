@@ -62,12 +62,14 @@ export default function Header() {
             </button>
           </div>
 
-          <div className="hidden items-center gap-1.5 text-sm text-muted-foreground lg:flex">
-            <User className="h-4 w-4 text-accent" />
-            <span>
-              {t("guestPrefix")}: {guestName}
-            </span>
-          </div>
+          {guestName && (
+            <div className="hidden items-center gap-1.5 text-sm text-muted-foreground lg:flex">
+              <User className="h-4 w-4 text-accent" />
+              <span>
+                {t("guestPrefix")}: {guestName}
+              </span>
+            </div>
+          )}
 
           <button
             onClick={() => setCartOpen(true)}
